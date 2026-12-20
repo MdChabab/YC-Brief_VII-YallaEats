@@ -84,36 +84,23 @@ SELECT COUNT(*) AS total_plates FROM plats WHERE restaurant_id = 1;
 
 
 -- count plates by category
-SELECT categorie, COUNT(*) AS nombre_plats 
-    FROM plats 
-    GROUP BY categorie 
-    ORDER BY nombre_plats DESC;
+SELECT categorie, COUNT(*) AS nombre_plats FROM plats GROUP BY categorie ORDER BY nombre_plats DESC;
 
 -- calculate the orders by category from most to least ordered
-SELECT categorie, SUM(nombre_commandes) AS total_commandes 
-    FROM plats 
-    GROUP BY categorie 
-    ORDER BY total_commandes DESC;
+SELECT categorie, SUM(nombre_commandes) AS total_commandes FROM plats GROUP BY categorie ORDER BY total_commandes DESC;
 
 -- display categories containing at least 3 dishes
-SELECT categorie, COUNT(categorie) AS category_count
-    FROM plats
-    GROUP BY categorie
-    HAVING COUNT(categorie) > 2;
+SELECT categorie, COUNT(*) AS nombre_plats FROM plats GROUP BY categorie HAVING COUNT(*) >= 3;
 
 -- count the dishes per restaurant
-SELECT r.nom, COUNT(p.plat_id) AS nombre_plats 
-    FROM restaurants r
-    LEFT JOIN plats p 
-    ON r.restaurant_id = p.restaurant_id
-    GROUP BY r.restaurant_id, r.nom
-    ORDER BY nombre_plats DESC;
+SELECT r.nom, COUNT(p.plat_id) AS nombre_plats FROM restaurants r
+LEFT JOIN plats p ON r.restaurant_id = p.restaurant_id
+GROUP BY r.restaurant_id, r.nom
+ORDER BY nombre_plats DESC;
 
 -- display restaurants offering at least 5 dishes
-SELECT r.nom, COUNT(p.plat_id) AS nombre_plats 
-    FROM restaurants r
-    LEFT JOIN plats p 
-    ON r.restaurant_id = p.restaurant_id
-    GROUP BY r.restaurant_id, r.nom
-    HAVING COUNT(p.plat_id) >= 5
-    ORDER BY nombre_plats DESC;
+SELECT r.nom, COUNT(p.plat_id) AS nombre_plats FROM restaurants r
+LEFT JOIN plats p ON r.restaurant_id = p.restaurant_id
+GROUP BY r.restaurant_id, r.nom
+HAVING COUNT(p.plat_id) >= 5
+ORDER BY nombre_plats DESC;
