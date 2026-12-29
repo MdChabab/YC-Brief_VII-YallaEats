@@ -90,37 +90,30 @@ Replace the service name, username, or database name if your Docker Compose conf
 
 Execute the SQL scripts from the project terminal:
 
-**Create the database schema:**
+The schema and sample data are loaded automatically when PostgreSQL initializes an empty database volume. The scripts run in this order:
 
-```bash
-docker compose exec postgres psql -U yalla_user -d yalla_eats -f /sql/schema.sql
-```
+1. `schema.sql`
+2. `seed.sql`
 
-**Insert sample data:**
-
-```bash
-docker compose exec postgres psql -U yalla_user -d yalla_eats -f /sql/seed.sql
-```
+To run the remaining scripts manually from the project root:
 
 **Perform CRUD operations:**
 
 ```bash
-docker compose exec postgres psql -U yalla_user -d yalla_eats -f /sql/crud.sql
+docker compose exec -T postgres psql -U yalla_user -d yalla_eats < database/crud.sql
 ```
 
 **Execute SQL queries:**
 
 ```bash
-docker compose exec postgres psql -U yalla_user -d yalla_eats -f /sql/queries.sql
+docker compose exec -T postgres psql -U yalla_user -d yalla_eats < database/queries.sql
 ```
 
-**Execute bonus JOIN queries:**
+**Execute JOIN queries:**
 
 ```bash
-docker compose exec postgres psql -U yalla_user -d yalla_eats -f /sql/bonus_jointures.sql
+docker compose exec -T postgres psql -U yalla_user -d yalla_eats < database/jointures.sql
 ```
-
-> The commands above assume that the `database/` directory is mounted to `/sql` inside the PostgreSQL container.
 
 ## Project Tasks
 
@@ -153,4 +146,4 @@ Useful commands:
 | `docker compose start` | Restart stopped containers. |
 | `docker compose down` | Remove containers without deleting persistent database volumes. |
 
-**Note:** Avoid `docker compose down -v` unless you intentionally want to delete the persistent database volume and its
+**Note:** Avoid `docker compose down -v` unless you intentionally want to delete the persistent database volumes and all stored database data.
